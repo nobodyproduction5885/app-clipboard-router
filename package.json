@@ -1,0 +1,15 @@
+{
+  "name": "app-clipboard-router",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Native Windows clipboard router; this manifest runs only the extension's zero-dependency tests.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clipboard Router</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="mark" aria-hidden="true">↔</div><div><h1>Clipboard Router</h1><p>One conversation. The right result.</p></div></header>
+<main>
+<section class="context" aria-labelledby="context-heading"><h2 id="context-heading">CURRENT CONVERSATION</h2><p id="page-title">Checking this tab…</p><p id="url" class="url">No conversation is selected yet.</p></section>
+<section class="result" aria-labelledby="status"><div class="result-top"><h2 id="status">Connecting</h2><span id="job">—</span></div><p id="message" role="status" aria-live="polite">Start the desktop app to connect your local buffers.</p><div id="error" role="alert" hidden></div></section>
+<div class="primary-actions"><button id="capture" class="primary">Capture copied command</button><button id="copy">Copy matching result</button></div>
+<p class="hint">Capture never runs a command. Review it in the desktop app.</p>
+<div class="secondary"><button id="open">Open for review</button><button id="refresh">Check again</button></div>
+<section class="receipt"><label><input type="checkbox" id="attest">I pasted <strong>and sent</strong> this result.</label><button id="confirm" disabled>Mark sent</button><p>Recorded as your confirmation, not a website receipt.</p></section>
+<details><summary>Routing &amp; setup</summary><button id="rebind">Rebind this conversation to this tab</button><label class="auto"><input id="auto" type="checkbox">Load my result when I return</label><p>Optional. Only an unchanged router-owned clipboard may be replaced. Running jobs load NOT READY. Other clipboard changes are preserved.</p><p class="setup">First use: load this folder in <code>edge://extensions</code>, copy the extension ID, then register it in desktop Settings / Edge setup.</p><p id="extension-id" class="extension-id"></p><p>Shortcuts: <kbd>Alt Shift 1</kbd> capture · <kbd>Alt Shift 2</kbd> result · <kbd>Alt Shift 3</kbd> review. Change conflicts at <code>edge://extensions/shortcuts</code>.</p></details>
+</main><footer>LOCAL ONLY <span>NO AUTO-PASTE OR SUBMIT</span></footer>
+<script type="module" src="popup.js"></script>
+</body></html>

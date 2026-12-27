@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Nobodyworld Clipboard Router",
+  "version": "0.1.0",
+  "description": "Bind copied PowerShell commands and their results to the right Edge conversation. Execution requires review in the desktop app.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "nativeMessaging", "storage"],
+  "optional_permissions": ["tabs"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "Clipboard Router", "default_popup": "popup.html"},
+  "commands": {
+    "capture-command": {"suggested_key": {"default": "Alt+Shift+1"}, "description": "Capture copied command for the current conversation"},
+    "copy-result": {"suggested_key": {"default": "Alt+Shift+2"}, "description": "Copy the matching ready output"},
+    "open-router": {"suggested_key": {"default": "Alt+Shift+3"}, "description": "Open the current job for desktop review"}
+  },
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"}
+}
