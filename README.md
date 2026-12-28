@@ -1,24 +1,37 @@
 # Clipboard Router
 
-Route clipboard content between browser conversations and local workflows.
+**Developer tool** · Source under review
 
-## Source overview
+Route clipboard content between browser conversations and local Windows workflows.
 
-The workspace includes `internal/`, `tests/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json`, `go.mod` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`edge-extension/manifest.json`](edge-extension/manifest.json).
 
-## Local data
+Check the requested grants, use fictional text and compare destination and clipboard history. Revoke optional tab access after testing. Building Go executables does not register a native host.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+The browser extension requests native messaging, storage and active-tab access. Tabs access is optional. Start with a separate browser profile and fictional clipboard data.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- The extension tests ran with Node. Go 1.27.5 built both Windows executables. Run go test ./... and python scripts/build.py --out ../clipboard-build from a fresh copy. The output folder must be new.
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm test
+go test ./...
+```
+
+Use Go and Node on Windows. To build the two executables, run `python scripts/build.py --out ../clipboard-build` with a new output directory.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE-NOTICE.md) applies to the original project material. Third-party components retain their own terms.
